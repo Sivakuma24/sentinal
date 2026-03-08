@@ -1,0 +1,27 @@
+[
+  {
+    "id": "review-demo",
+    "config": {
+      "src/api/trigger-rca.step.js": {
+        "x": -71,
+        "y": -4
+      },
+      "src/api/status.step.js": {
+        "x": 13,
+        "y": 204
+      },
+      "src/api/get-rca.step.js": {
+        "x": 18,
+        "y": 204
+      },
+      "src/api/dashboard.step.js": {
+        "x": 0,
+        "y": 612
+      },
+      "src/ai/root_cause_analysis_step.py": {
+        "x": 285,
+        "y": 24
+      }
+    }
+  }
+]

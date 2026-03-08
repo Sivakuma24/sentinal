@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sentinal Review Demo</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+      :root {
+        --bg: #0a0b0f;
+        --bg-2: #11131a;
+        --panel: #121622;
+        --panel-2: #151a2a;
+        --text: #e9eefc;
+        --muted: #9aa6c0;
+        --accent: #37f3c3;
+        --accent-2: #42a5ff;
+        --danger: #ff5c7a;
+        --warning: #ffc857;
+        --border: rgba(255, 255, 255, 0.08);
+        --glow: 0 0 24px rgba(55, 243, 195, 0.25);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Space Grotesk', system-ui, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(1000px 600px at 20% -10%, rgba(55, 243, 195, 0.18), transparent 60%),
+          radial-gradient(900px 500px at 90% 10%, rgba(66, 165, 255, 0.18), transparent 55%),
+          var(--bg);
+      }
+
+      .page {
+        min-height: 100vh;
+        padding: 28px 36px 60px;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 22px;
+      }
+
+      .title {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .subtitle {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .actions {
+        display: flex;
+        gap: 12px;
+      }
+
+      .btn {
+        background: linear-gradient(135deg, rgba(55, 243, 195, 0.18), rgba(66, 165, 255, 0.18));
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 10px 16px;
+        font-weight: 600;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: var(--glow);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 18px;
+      }
+
+      .card {
+        background: linear-gradient(160deg, rgba(18, 22, 34, 0.9), rgba(12, 14, 22, 0.9));
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px 20px;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      }
+
+      .card h3 {
+        margin: 0 0 12px;
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(55, 243, 195, 0.12);
+        border: 1px solid rgba(55, 243, 195, 0.25);
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      .status-pill.warn {
+        background: rgba(255, 200, 87, 0.12);
+        border-color: rgba(255, 200, 87, 0.4);
+        color: var(--warning);
+      }
+
+      .status-pill.danger {
+        background: rgba(255, 92, 122, 0.12);
+        border-color: rgba(255, 92, 122, 0.4);
+        color: var(--danger);
+      }
+
+      .metric-row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .metric {
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px;
+      }
+
+      .metric label {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+
+      .metric .value {
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      .bar {
+        height: 8px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 999px;
+        overflow: hidden;
+        margin-top: 10px;
+      }
+
+      .bar span {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      }
+
+      .timeline {
+        display: grid;
+        gap: 10px;
+      }
+
+      .step {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        background: var(--panel);
+        border-radius: 12px;
+        border: 1px solid var(--border);
+      }
+
+      .step .meta {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .dot.active {
+        background: var(--accent);
+        box-shadow: var(--glow);
+      }
+
+      .dot.pulse {
+        animation: pulse 1.4s infinite;
+      }
+
+      @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(55, 243, 195, 0.4); }
+        70% { box-shadow: 0 0 0 10px rgba(55, 243, 195, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(55, 243, 195, 0); }
+      }
+
+      .mono {
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .rca-box {
+        background: #0f1320;
+        border: 1px solid rgba(66, 165, 255, 0.3);
+        border-radius: 14px;
+        padding: 16px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .rca-field {
+        display: grid;
+        gap: 6px;
+      }
+
+      .rca-field span {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .rca-field p {
+        margin: 0;
+        line-height: 1.5;
+      }
+
+      .risk-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border-radius: 10px;
+        font-weight: 600;
+        background: rgba(55, 243, 195, 0.12);
+        border: 1px solid rgba(55, 243, 195, 0.4);
+        color: var(--accent);
+      }
+
+      .risk-badge.medium {
+        background: rgba(255, 200, 87, 0.12);
+        border-color: rgba(255, 200, 87, 0.4);
+        color: var(--warning);
+      }
+
+      .risk-badge.high {
+        background: rgba(255, 92, 122, 0.12);
+        border-color: rgba(255, 92, 122, 0.4);
+        color: var(--danger);
+      }
+
+      .chart {
+        height: 180px;
+        background: #0f131f;
+        border-radius: 12px;
+        padding: 16px;
+        border: 1px solid var(--border);
+      }
+
+      .spark {
+        width: 100%;
+        height: 100%;
+      }
+
+      .footer {
+        margin-top: 14px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      @media (max-width: 1100px) {
+        .grid {
+          grid-template-columns: repeat(1, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="header">
+        <div>
+          <div class="title">Sentinal Review Demo</div>
+          <div class="subtitle">RCA analysis only • Live OpenRouter</div>
+        </div>
+        <div class="actions">
+          <button class="btn" id="triggerBtn">Trigger RCA</button>
+          <div class="status-pill" id="statusPill">Idle</div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card" style="grid-column: span 4">
+          <h3>Pipeline Status</h3>
+          <div class="timeline">
+            <div class="step">
+              <div class="dot" id="stepAlert"></div>
+              <div>
+                <div>Alert Detected</div>
+                <div class="meta" id="alertMeta">Waiting for incident</div>
+                <div class="mono" id="alertId">No alert yet</div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="dot" id="stepRca"></div>
+              <div>
+                <div>RCA Analysis</div>
+                <div class="meta" id="rcaMeta">Collecting metrics</div>
+                <div class="mono" id="rcaState">Waiting</div>
+              </div>
+            </div>
+            <div class="step">
+              <div class="dot" id="stepDone"></div>
+              <div>
+                <div>Risk Level Result</div>
+                <div class="meta" id="riskMeta">Awaiting RCA output</div>
+                <div class="mono" id="riskState">Pending</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="grid-column: span 4">
+          <h3>Metrics Snapshot</h3>
+          <div class="metric-row">
+            <div class="metric">
+              <label>Memory Usage</label>
+              <div class="value" id="metricMemory">--%</div>
+              <div class="bar"><span id="barMemory" style="width:0%"></span></div>
+            </div>
+            <div class="metric">
+              <label>CPU Usage</label>
+              <div class="value" id="metricCpu">--%</div>
+              <div class="bar"><span id="barCpu" style="width:0%"></span></div>
+            </div>
+            <div class="metric">
+              <label>Disk Usage</label>
+              <div class="value" id="metricDisk">--%</div>
+              <div class="bar"><span id="barDisk" style="width:0%"></span></div>
+            </div>
+            <div class="metric">
+              <label>Network Latency</label>
+              <div class="value" id="metricLatency">-- ms</div>
+              <div class="bar"><span id="barLatency" style="width:0%"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="grid-column: span 4">
+          <h3>Metrics Trend</h3>
+          <div class="chart">
+            <svg class="spark" viewBox="0 0 400 160" preserveAspectRatio="none">
+              <polyline id="sparkLine" fill="none" stroke="#37f3c3" stroke-width="2" points=""></polyline>
+              <polyline id="sparkFill" fill="rgba(55,243,195,0.12)" stroke="none" points=""></polyline>
+            </svg>
+          </div>
+          <div class="footer">Metric trend reacts to the triggered scenario.</div>
+        </div>
+
+        <div class="card" style="grid-column: span 8">
+          <h3>RCA Result</h3>
+          <div class="rca-box">
+            <div class="rca-field">
+              <span>Risk Level</span>
+              <div class="risk-badge" id="riskBadge">Unknown</div>
+            </div>
+            <div class="rca-field">
+              <span>Summary</span>
+              <p id="rcaSummary">Trigger a scenario to see AI analysis.</p>
+            </div>
+            <div class="rca-field">
+              <span>Root Cause</span>
+              <p id="rcaCause">--</p>
+            </div>
+            <div class="rca-field">
+              <span>Proposed Fix</span>
+              <p id="rcaFix">--</p>
+            </div>
+            <div class="rca-field">
+              <span>Estimated Impact</span>
+              <p id="rcaImpact">--</p>
+            </div>
+            <div class="rca-field">
+              <span>Model Highlights</span>
+              <ul class="highlights" id="rcaHighlights">
+                <li>Waiting for analysis.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="grid-column: span 4">
+          <h3>Alert Context</h3>
+          <div class="rca-field">
+            <span>Alert Type</span>
+            <p id="alertType">--</p>
+          </div>
+          <div class="rca-field">
+            <span>Severity</span>
+            <p id="alertSeverity">--</p>
+          </div>
+          <div class="rca-field">
+            <span>Metric</span>
+            <p id="alertMetric">--</p>
+          </div>
+          <div class="rca-field">
+            <span>Current / Threshold</span>
+            <p id="alertValues">--</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const statusPill = document.getElementById('statusPill')
+      const triggerBtn = document.getElementById('triggerBtn')
+      const alertId = document.getElementById('alertId')
+      const rcaState = document.getElementById('rcaState')
+      const riskState = document.getElementById('riskState')
+      const alertMeta = document.getElementById('alertMeta')
+      const rcaMeta = document.getElementById('rcaMeta')
+      const riskMeta = document.getElementById('riskMeta')
+      const stepAlert = document.getElementById('stepAlert')
+      const stepRca = document.getElementById('stepRca')
+      const stepDone = document.getElementById('stepDone')
+      const riskBadge = document.getElementById('riskBadge')
+      const rcaSummary = document.getElementById('rcaSummary')
+      const rcaCause = document.getElementById('rcaCause')
+      const rcaFix = document.getElementById('rcaFix')
+      const rcaImpact = document.getElementById('rcaImpact')
+      const rcaHighlights = document.getElementById('rcaHighlights')
+
+      const metricMemory = document.getElementById('metricMemory')
+      const metricCpu = document.getElementById('metricCpu')
+      const metricDisk = document.getElementById('metricDisk')
+      const metricLatency = document.getElementById('metricLatency')
+      const barMemory = document.getElementById('barMemory')
+      const barCpu = document.getElementById('barCpu')
+      const barDisk = document.getElementById('barDisk')
+      const barLatency = document.getElementById('barLatency')
+      const sparkLine = document.getElementById('sparkLine')
+      const sparkFill = document.getElementById('sparkFill')
+
+      const alertType = document.getElementById('alertType')
+      const alertSeverity = document.getElementById('alertSeverity')
+      const alertMetric = document.getElementById('alertMetric')
+      const alertValues = document.getElementById('alertValues')
+
+      async function triggerRca() {
+        triggerBtn.disabled = true
+        setStage('collecting_metrics')
+        await fetch('/demo/trigger-rca', { method: 'POST' })
+        setTimeout(() => setStage('threshold_breached'), 1200)
+        setTimeout(() => setStage('rca_running'), 2400)
+        setTimeout(() => {
+          triggerBtn.disabled = false
+        }, 600)
+      }
+
+      function setRiskBadge(level) {
+        const value = (level || 'Unknown').toString()
+        riskBadge.textContent = value
+        riskBadge.className = 'risk-badge'
+        if (value.toLowerCase().includes('high')) riskBadge.classList.add('high')
+        if (value.toLowerCase().includes('medium')) riskBadge.classList.add('medium')
+      }
+
+      function setStage(stage) {
+        statusPill.textContent = stage.replace('_', ' ')
+        statusPill.className = 'status-pill'
+        if (stage.includes('collecting') || stage.includes('threshold')) statusPill.classList.add('warn')
+        if (stage.includes('rca')) statusPill.classList.add('danger')
+        if (stage.includes('completed')) statusPill.classList.remove('danger')
+      }
+
+      function updateTimeline(stage, hasAlert, hasRca) {
+        stepAlert.classList.toggle('active', !!hasAlert)
+        stepRca.classList.toggle('active', hasAlert)
+        stepDone.classList.toggle('active', hasRca)
+
+        stepAlert.classList.toggle('pulse', stage === 'collecting_metrics')
+        stepRca.classList.toggle('pulse', stage === 'rca_running')
+
+        if (!hasAlert) {
+          rcaState.textContent = 'Waiting'
+          riskState.textContent = 'Pending'
+          alertMeta.textContent = 'Waiting for incident'
+          rcaMeta.textContent = 'Collecting metrics'
+          riskMeta.textContent = 'Awaiting RCA output'
+          setStage('idle')
+          return
+        }
+
+        if (stage === 'collecting_metrics') {
+          rcaState.textContent = 'Collecting metrics'
+          alertMeta.textContent = 'Incident received'
+          rcaMeta.textContent = 'Pulling Prometheus + cAdvisor'
+          riskMeta.textContent = 'Threshold evaluation'
+        } else if (stage === 'threshold_breached') {
+          rcaState.textContent = 'Threshold breached'
+          rcaMeta.textContent = 'Anomaly confirmed'
+          riskMeta.textContent = 'Preparing RCA'
+        } else if (stage === 'rca_running') {
+          rcaState.textContent = 'Analyzing...'
+          rcaMeta.textContent = 'LLM reasoning in progress'
+          riskMeta.textContent = 'Waiting for risk level'
+        } else if (hasRca) {
+          rcaState.textContent = 'Completed'
+          rcaMeta.textContent = 'RCA stored'
+          riskMeta.textContent = 'Risk level ready'
+          setStage('rca_completed')
+        }
+      }
+
+      function updateMetrics(metrics) {
+        if (!metrics) return
+        metricMemory.textContent = `${metrics.memory}%`
+        metricCpu.textContent = `${metrics.cpu}%`
+        metricDisk.textContent = `${metrics.disk}%`
+        metricLatency.textContent = `${metrics.latency} ms`
+
+        barMemory.style.width = `${Math.min(metrics.memory, 100)}%`
+        barCpu.style.width = `${Math.min(metrics.cpu, 100)}%`
+        barDisk.style.width = `${Math.min(metrics.disk, 100)}%`
+        barLatency.style.width = `${Math.min(metrics.latency / 3, 100)}%`
+
+        const points = []
+        const fillPoints = []
+        const width = 400
+        const height = 160
+        for (let i = 0; i < 12; i++) {
+          const x = (i / 11) * width
+          const factor = 0.6 + Math.sin(i / 2) * 0.2
+          const y = height - Math.min(140, (metrics.memory + metrics.cpu) * factor)
+          points.push(`${x},${y}`)
+          fillPoints.push(`${x},${y}`)
+        }
+        fillPoints.push(`${width},${height}`)
+        fillPoints.push(`0,${height}`)
+        sparkLine.setAttribute('points', points.join(' '))
+        sparkFill.setAttribute('points', fillPoints.join(' '))
+      }
+
+      async function refresh() {
+        const res = await fetch('/demo/status')
+        const data = await res.json()
+
+        updateTimeline(data.stage || 'idle', !!data.alert, !!data.rca)
+        updateMetrics(data.metrics)
+
+        if (data.alert) {
+          alertId.textContent = data.alert.id
+          alertType.textContent = data.alert.alertType
+          alertSeverity.textContent = data.alert.severity
+          alertMetric.textContent = data.alert.metric
+          alertValues.textContent = `${data.alert.currentValue} / ${data.alert.threshold}`
+        }
+
+        if (data.rca) {
+          setRiskBadge(data.rca.riskLevel)
+          rcaSummary.textContent = data.rca.summary
+          rcaCause.textContent = data.rca.rootCause
+          rcaFix.textContent = data.rca.proposedFix
+          rcaImpact.textContent = data.rca.estimatedImpact
+          if (Array.isArray(data.rca.analysisHighlights)) {
+            rcaHighlights.innerHTML = data.rca.analysisHighlights
+              .map((item) => `<li>${item}</li>`)
+              .join('')
+          }
+        }
+      }
+
+      triggerBtn.addEventListener('click', triggerRca)
+      refresh()
+      setInterval(refresh, 2000)
+    </script>
+  </body>
+</html>
+      .highlights {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 8px;
+      }
+
+      .highlights li {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 8px 10px;
+        font-size: 13px;
+        color: var(--text);
+      }

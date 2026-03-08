@@ -1,0 +1,8 @@
+import { defineConfig } from '@motiadev/core'
+import endpointPlugin from '@motiadev/plugin-endpoint/plugin'
+import logsPlugin from '@motiadev/plugin-logs/plugin'
+import statesPlugin from '@motiadev/plugin-states/plugin'
+
+export default defineConfig({
+  plugins: [statesPlugin, endpointPlugin, logsPlugin],
+})

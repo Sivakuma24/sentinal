@@ -1,0 +1,16 @@
+{
+  "name": "sentinal-review-demo",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "postinstall": "motia install",
+    "dev": "motia dev"
+  },
+  "dependencies": {
+    "@motiadev/core": "^0.17.9-beta.191",
+    "@motiadev/plugin-endpoint": "^0.17.9-beta.191",
+    "@motiadev/plugin-logs": "^0.17.9-beta.191",
+    "@motiadev/plugin-states": "^0.17.9-beta.191",
+    "motia": "^0.17.9-beta.191"
+  }
+}

@@ -1,0 +1,19 @@
+version = 1
+revision = 3
+requires-python = ">=3.13"
+
+[manifest]
+members = [
+    "review-demo",
+    "sentinal",
+]
+
+[[package]]
+name = "review-demo"
+version = "0.1.0"
+source = { virtual = "review-demo" }
+
+[[package]]
+name = "sentinal"
+version = "0.1.0"
+source = { virtual = "." }
